@@ -1,11 +1,9 @@
 package com.rps.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
 
 @Entity
 @Table(name = "rules")
-@Data
 public class Rule {
 
     @Id
@@ -20,16 +18,38 @@ public class Rule {
     @Column(nullable = false)
     private String loserMove;
 
-    /** The move that beats the loser move (e.g., ROCK) */
-    @Column(nullable = false)
-    private String beatingMove;
-
-    // Constructor for easy initialization of rules
+    // Default constructor required by JPA/Hibernate
     public Rule() {}
 
-    public Rule(String winnerMove, String loserMove, String beatingMove) {
+    // Constructor for easy initialization of rules
+    public Rule(String winnerMove, String loserMove) {
         this.winnerMove = winnerMove;
         this.loserMove = loserMove;
-        this.beatingMove = beatingMove;
+    }
+
+    // Getters and Setters (Explicitly defined to resolve compilation errors)
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getWinnerMove() {
+        return winnerMove;
+    }
+
+    public void setWinnerMove(String winnerMove) {
+        this.winnerMove = winnerMove;
+    }
+
+    public String getLoserMove() {
+        return loserMove;
+    }
+
+    public void setLoserMove(String loserMove) {
+        this.loserMove = loserMove;
     }
 }

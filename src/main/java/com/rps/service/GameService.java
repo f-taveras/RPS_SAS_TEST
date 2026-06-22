@@ -30,12 +30,12 @@ public class GameService {
     @Transactional
     public void initializeRules() {
         if (ruleRepository.count() == 0) {
-            // Rock beats Scissors
-            Rule r1 = new Rule("ROCK", "SCISSORS", "ROCK");
-            // Paper beats Rock
-            Rule r2 = new Rule("PAPER", "ROCK", "PAPER");
-            // Scissors beats Paper
-            Rule r3 = new Rule("SCISSORS", "PAPER", "SCISSORS");
+            // Rock beats Scissors: Winner=ROCK, Loser=SCISSORS
+            Rule r1 = new Rule("ROCK", "SCISSORS");
+            // Paper beats Rock: Winner=PAPER, Loser=ROCK
+            Rule r2 = new Rule("PAPER", "ROCK");
+            // Scissors beats Paper: Winner=SCISSORS, Loser=PAPER
+            Rule r3 = new Rule("SCISSORS", "PAPER");
 
             ruleRepository.save(r1);
             ruleRepository.save(r2);
