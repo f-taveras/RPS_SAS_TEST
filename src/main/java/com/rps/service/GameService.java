@@ -31,22 +31,11 @@ public class GameService {
     public void initializeRules() {
         if (ruleRepository.count() == 0) {
             // Rock beats Scissors
-            Rule r1 = new Rule();
-            r1.setWinnerMove("ROCK");
-            r1.setLoserMove("SCISSORS");
-            r1.setBeatingMove("ROCK");
-
+            Rule r1 = new Rule("ROCK", "SCISSORS", "ROCK");
             // Paper beats Rock
-            Rule r2 = new Rule();
-            r2.setWinnerMove("PAPER");
-            r2.setLoserMove("ROCK");
-            r2.setBeatingMove("PAPER");
-
+            Rule r2 = new Rule("PAPER", "ROCK", "PAPER");
             // Scissors beats Paper
-            Rule r3 = new Rule();
-            r3.setWinnerMove("SCISSORS");
-            r3.setLoserMove("PAPER");
-            r3.setBeatingMove("SCISSORS");
+            Rule r3 = new Rule("SCISSORS", "PAPER", "SCISSORS");
 
             ruleRepository.save(r1);
             ruleRepository.save(r2);
