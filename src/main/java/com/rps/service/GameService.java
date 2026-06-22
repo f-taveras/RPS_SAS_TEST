@@ -31,11 +31,22 @@ public class GameService {
     public void initializeRules() {
         if (ruleRepository.count() == 0) {
             // Rock beats Scissors
-            Rule r1 = new Rule("ROCK", "SCISSORS", "ROCK");
+            Rule r1 = new Rule();
+            r1.setWinnerMove("ROCK");
+            r1.setLoserMove("SCISSORS");
+            r1.setBeatingMove("ROCK");
+
             // Paper beats Rock
-            Rule r2 = new Rule("PAPER", "ROCK", "PAPER");
+            Rule r2 = new Rule();
+            r2.setWinnerMove("PAPER");
+            r2.setLoserMove("ROCK");
+            r2.setBeatingMove("PAPER");
+
             // Scissors beats Paper
-            Rule r3 = new Rule("SCISSORS", "PAPER", "SCISSORS");
+            Rule r3 = new Rule();
+            r3.setWinnerMove("SCISSORS");
+            r3.setLoserMove("PAPER");
+            r3.setBeatingMove("SCISSORS");
 
             ruleRepository.save(r1);
             ruleRepository.save(r2);
@@ -70,12 +81,12 @@ public class GameService {
 
         for (Rule rule : rules) {
             // Check if the player's move is the winning move defined by a rule
-            if (playerMove.equalsIgnoreCase(rule.winnerMove) && computerMove.equalsIgnoreCase(rule.loserMove)) {
+            if (playerMove.equalsIgnoreCase(rule.getWinnerMove()) && computerMove.equalsIgnoreCase(rule.getLoserMove())) {
                 result = "Win";
                 break;
             }
             // Check if the player's move is the losing move defined by a rule
-            else if (playerMove.equalsIgnoreCase(rule.loserMove) && computerMove.equalsIgnoreCase(rule.winnerMove)) {
+            else if (playerMove.equalsIgnoreCase(rule.getLoserMove()) && computerMove.equalsIgnoreCase(rule.getWinnerMove())) {
                 result = "Loss";
                 break;
             }
