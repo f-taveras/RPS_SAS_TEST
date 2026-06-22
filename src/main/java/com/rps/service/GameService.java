@@ -106,4 +106,12 @@ public class GameService {
     public String getComputerScore() {
         return String.valueOf(computerScore);
     }
+
+    /**
+     * Resets the session scores back to zero.
+     */
+    public void resetScores() {
+        this.playerScore = 0;
+        this.computerScore = 0;
+    }
 }
