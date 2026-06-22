@@ -22,7 +22,8 @@
 
     <dependencies>
         <!-- Spring Boot Core -->
-        <groupId>org.springframework.boot</groupId>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
 
