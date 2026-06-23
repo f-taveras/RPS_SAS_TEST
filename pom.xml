@@ -14,7 +14,7 @@
     <artifactId>rock-paper-scissors</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>rock-paper-scissors</name>
-    <description>Rock Paper Scissors Game</description>
+    <description>Rock Paper Scissors Game REST API</description>
 
     <properties>
         <java.version>17</java.version>
@@ -25,6 +25,12 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Web Dependency (Required for REST API) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
         <!-- JPA and Persistence (Hibernate) -->
