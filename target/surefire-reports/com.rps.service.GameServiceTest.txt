@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.rps.service.GameServiceTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.515 s -- in com.rps.service.GameServiceTest
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.075 s -- in com.rps.service.GameServiceTest

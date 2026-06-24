@@ -1,5 +1,12 @@
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/model/Move.java
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/model/GameResult.java
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/model/GameSession.java
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/config/WebConfig.java
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/model/GameSessionStatus.java
 /home/sagitario/aaa/SAS_project/src/main/java/com/rps/repository/RuleRepository.java
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/controller/GameController.java
 /home/sagitario/aaa/SAS_project/src/main/java/com/rps/RPSApplication.java
+/home/sagitario/aaa/SAS_project/src/main/java/com/rps/repository/GameSessionRepository.java
 /home/sagitario/aaa/SAS_project/src/main/java/com/rps/runner/RPSRunner.java
 /home/sagitario/aaa/SAS_project/src/main/java/com/rps/service/GameService.java
 /home/sagitario/aaa/SAS_project/src/main/java/com/rps/model/Rule.java

@@ -1,0 +1,614 @@
+/* ── Design Tokens — Nintendo Switch palette ─────────────────────────────────── */
+/*
+ * Switch UI: dark charcoal base, vibrant Nintendo red accent,
+ * Joy-Con blue/red split, Zelda gold highlights.
+ */
+:root {
+  --bg:           #1a1a2e;        /* deep dark navy                   */
+  --bg-card:      #16213e;        /* slightly lighter panel           */
+  --bg-hover:     #0f3460;        /* hovered surface — Switch blue    */
+  --border:       #2d3561;        /* muted blue border                */
+  --border-focus: #e60012;        /* Nintendo red on focus            */
+
+  --accent:       #e60012;        /* Nintendo red — primary CTA       */
+  --accent-dim:   #b8000f;        /* darker red for pressed           */
+  --accent-blue:  #0ab9e6;        /* Joy-Con cyan-blue                */
+  --accent-blue-dim: #0890b8;
+  --accent-yellow:#f5d623;        /* Zelda / Pikachu gold             */
+
+  --win:          #00e676;        /* bright green — Link's tunic      */
+  --lose:         #e60012;        /* Nintendo red                     */
+  --tie:          #f5d623;        /* Zelda gold                       */
+
+  --text:         #f0f0f0;        /* near-white primary text          */
+  --text-muted:   #8899bb;        /* muted blue-gray                  */
+  --text-dim:     #445577;        /* disabled / placeholder           */
+
+  --font:         'Nunito', sans-serif;
+  --font-pixel:   'Press Start 2P', monospace;
+  --mono:         'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius:       12px;
+  --radius-sm:    8px;
+  --radius-pill:  999px;
+
+  --transition:   0.18s ease;
+
+  /* Neon glow helpers */
+  --glow-red:     0 0 16px rgba(230, 0, 18, 0.55);
+  --glow-blue:    0 0 16px rgba(10, 185, 230, 0.45);
+  --glow-yellow:  0 0 16px rgba(245, 214, 35, 0.45);
+  --glow-green:   0 0 16px rgba(0, 230, 118, 0.45);
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  /* Subtle grid pattern reminiscent of circuit board / game grid */
+  background-image:
+    linear-gradient(rgba(10, 185, 230, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 185, 230, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout helpers ─────────────────────────────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top-edge highlight stripe */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-blue), var(--accent-yellow));
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────────── */
+h1 {
+  font-family: var(--font-pixel);
+  font-size: clamp(1rem, 3.5vw, 1.5rem);
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-shadow: 0 0 20px rgba(230, 0, 18, 0.4), 2px 2px 0 rgba(0,0,0,0.6);
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-top: 0.3rem;
+}
+
+/* Stack label */
+.tech-label {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--accent-blue);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: var(--glow-blue);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+              color var(--transition), opacity var(--transition),
+              transform var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Primary: Nintendo red */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #c4000f);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--glow-red), 0 2px 0 #7a0008;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff1a2e, var(--accent));
+  border-color: #ff1a2e;
+  box-shadow: 0 0 24px rgba(230, 0, 18, 0.75), 0 2px 0 #7a0008;
+  transform: translateY(-1px);
+}
+
+/* Secondary: Joy-Con blue outline */
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* Ghost: minimal nav */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.4rem 0.6rem;
+  border-color: transparent;
+}
+.btn-ghost:hover { color: var(--accent-blue); }
+
+/* Tab row */
+.tab-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.tab-btn { flex: 1; justify-content: center; }
+
+/* ── Home page mode cards ───────────────────────────────────────────────────── */
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+.mode-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+              transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  overflow: hidden;
+}
+.mode-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.mode-card:hover::before { opacity: 1; }
+.mode-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue), 0 8px 24px rgba(0,0,0,0.4);
+  transform: translateY(-3px);
+}
+.mode-card:active { transform: translateY(0); }
+.mode-card .icon { font-size: 2.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+.mode-card h3 { font-size: 0.9rem; font-weight: 800; }
+.mode-card p  { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── Move buttons ───────────────────────────────────────────────────────────── */
+.move-buttons {
+  display: flex;
+  gap: 0.85rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.move-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100px;
+  padding: 1.1rem 0.75rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+              transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Per-move theming */
+.move-btn[title="ROCK"] {
+  --move-color: #b87333; /* copper */
+  --move-glow:  0 0 16px rgba(184, 115, 51, 0.6);
+}
+.move-btn[title="PAPER"] {
+  --move-color: var(--accent-blue);
+  --move-glow:  var(--glow-blue);
+}
+.move-btn[title="SCISSORS"] {
+  --move-color: var(--accent);
+  --move-glow:  var(--glow-red);
+}
+
+.move-btn .move-emoji {
+  font-size: 2.2rem;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+.move-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--move-color, var(--accent-blue));
+  box-shadow: var(--move-glow, var(--glow-blue));
+  transform: translateY(-3px) scale(1.04);
+}
+.move-btn:hover:not(:disabled) .move-emoji { transform: scale(1.15) rotate(-5deg); }
+.move-btn:active:not(:disabled) { transform: scale(0.95); }
+.move-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+/* Selected state */
+.move-btn.selected {
+  border-color: var(--move-color, var(--accent));
+  background: rgba(10, 185, 230, 0.1);
+  box-shadow: var(--move-glow, var(--glow-blue));
+}
+
+/* ── Score board ────────────────────────────────────────────────────────────── */
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.score-player {
+  flex: 1;
+  text-align: center;
+}
+.score-player .name {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.score-player .score {
+  font-family: var(--font-pixel);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--accent-yellow);
+  text-shadow: var(--glow-yellow);
+  line-height: 1.2;
+}
+.score-divider {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+/* ── Result banner ──────────────────────────────────────────────────────────── */
+.result-banner {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  animation: slideIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.result-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  border-radius: inherit;
+}
+
+.result-banner.WIN  {
+  border-color: var(--win);
+  background: rgba(0, 230, 118, 0.06);
+  box-shadow: var(--glow-green);
+}
+.result-banner.WIN::before  { background: var(--win); }
+
+.result-banner.LOSS {
+  border-color: var(--lose);
+  background: rgba(230, 0, 18, 0.06);
+  box-shadow: var(--glow-red);
+}
+.result-banner.LOSS::before { background: var(--lose); }
+
+.result-banner.TIE  {
+  border-color: var(--tie);
+  background: rgba(245, 214, 35, 0.06);
+  box-shadow: var(--glow-yellow);
+}
+.result-banner.TIE::before  { background: var(--tie); }
+
+.result-banner .result-label {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.result-banner.WIN  .result-label { color: var(--win);  text-shadow: var(--glow-green);  }
+.result-banner.LOSS .result-label { color: var(--lose); text-shadow: var(--glow-red);    }
+.result-banner.TIE  .result-label { color: var(--tie);  text-shadow: var(--glow-yellow); }
+
+.result-banner .result-moves {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  font-family: var(--mono);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Form elements ──────────────────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+.form-group label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.form-input {
+  background: rgba(0,0,0,0.3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 0.85rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+.form-input::placeholder { color: var(--text-dim); }
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--glow-red);
+}
+
+/* ── Session ID pill ────────────────────────────────────────────────────────── */
+.session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0,0,0,0.3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.85rem;
+  font-size: 0.7rem;
+  color: var(--accent-blue);
+  font-family: var(--mono);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition),
+              box-shadow var(--transition);
+  font-weight: 700;
+}
+.session-pill:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+  color: var(--text);
+}
+
+/* ── Status / waiting indicator ─────────────────────────────────────────────── */
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Pulsing dot */
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+  flex-shrink: 0;
+  animation: pulse 1.4s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ── Error / info messages ──────────────────────────────────────────────────── */
+.error-msg {
+  color: var(--lose);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.6rem 0.85rem;
+  background: rgba(230, 0, 18, 0.06);
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(230, 0, 18, 0.3);
+  border-left: 4px solid var(--lose);
+  text-shadow: 0 0 8px rgba(230,0,18,0.3);
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  width: 100%;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Game page layout helpers ───────────────────────────────────────────────── */
+.page-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 440px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.move-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.move-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn-full { width: 100%; }
+
+/* Ready-up section — shown after a round ends */
+.ready-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+/* Subtle nudge shown when opponent is ready but you haven't clicked yet */
+.ready-hint {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+  text-shadow: var(--glow-yellow);
+  letter-spacing: 0.03em;
+  animation: pulse 1.4s ease infinite;
+}
+
+.waiting-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.session-share {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+.session-share p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .mode-grid { grid-template-columns: 1fr; }
+  .move-btn  { width: 82px; }
+  h1         { font-size: 0.85rem; }
+}

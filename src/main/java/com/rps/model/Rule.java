@@ -27,7 +27,7 @@ public class Rule {
         this.loserMove = loserMove;
     }
 
-    // Getters and Setters (Explicitly defined to resolve compilation errors)
+    // Getters and setters — required for JPA to map columns to fields
 
     public Long getId() {
         return id;
